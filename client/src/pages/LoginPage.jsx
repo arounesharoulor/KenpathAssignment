@@ -9,7 +9,6 @@ import {
   EyeOff,
   Lock,
   Mail,
-  Sparkles,
   TrendingUp,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -45,12 +44,6 @@ export function LoginPage() {
     } finally {
       setSubmitting(false);
     }
-  }
-
-  function fillDemoCredentials() {
-    setEmail('demo@sweety.app');
-    setPassword('Password123!');
-    setError('');
   }
 
   return (
@@ -178,18 +171,6 @@ export function LoginPage() {
               {submitting ? 'Logging in...' : 'Log in'}
             </button>
           </form>
-
-          <div className="auth-divider">or</div>
-
-          <button
-            type="button"
-            className="btn btn-ghost-primary"
-            style={{ width: '100%' }}
-            onClick={fillDemoCredentials}
-          >
-            <Sparkles size={16} />
-            Use Demo Account (demo@sweety.app)
-          </button>
 
           <div className="auth-footer">
             Don&apos;t have an account? <Link to="/register">Sign up</Link>
