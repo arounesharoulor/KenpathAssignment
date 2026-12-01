@@ -1,13 +1,20 @@
-import { Calendar, CalendarRange, Clock } from 'lucide-react';
-import { formatRangeLabel, getGlucoseBadgeClass } from '../utils/validation.js';
+import { Calendar, CalendarRange, CheckCircle2, Circle, Clock } from 'lucide-react';
+import { SLOTS, formatRangeLabel, getGlucoseBadgeClass } from '../utils/validation.js';
 
-function SummaryCard({ title, icon: Icon, report, emptyMessage, delayClass = '' }) {
+function SummaryCard({
+  title,
+  icon: Icon,
+  report,
+  emptyMessage,
+  delayClass = '',
+  accentClass = '',
+}) {
   const rangeLabel = report
     ? formatRangeLabel(report.startDate, report.endDate)
     : '';
 
   return (
-    <div className={`card card-interactive animate-in ${delayClass}`}>
+    <div className={`card card-interactive animate-in ${delayClass} ${accentClass}`}>
       <div className="report-card-header">
         <div>
           <h3 className="report-card-title">
@@ -55,29 +62,53 @@ export function ReportCards({ reports }) {
 
   const dailyCount = reports.daily?.count ?? 0;
   const progressPct = Math.min(100, (dailyCount / 4) * 100);
+  const dailyBySlot = new Map(
+    (reports.daily?.readings || []).map((r) => [r.slot, r.value])
+  );
 
   return (
     <>
       <div className="slot-progress-wrap animate-in">
-        <div>
-          <strong style={{ fontSize: '0.92rem' }}>
-            Daily Logging Progress ({formatRangeLabel(reports.daily.startDate, reports.daily.endDate)})
-          </strong>
-          <p className="page-subtitle" style={{ fontSize: '0.82rem' }}>
-            {dailyCount} of 4 daily meal slots recorded
-          </p>
-        </div>
-        <div
-          className="slot-progress-track"
-          role="progressbar"
-          aria-valuenow={dailyCount}
-          aria-valuemin={0}
-          aria-valuemax={4}
-        >
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', gap: '1rem', flexWrap: 'wrap' }}>
+          <div>
+            <strong style={{ fontSize: '0.94rem' }}>
+              Daily Logging Progress ({formatRangeLabel(reports.daily.startDate, reports.daily.endDate)})
+            </strong>
+            <p className="page-subtitle" style={{ fontSize: '0.82rem' }}>
+              {dailyCount} of 4 daily meal slots recorded
+            </p>
+          </div>
           <div
-            className="slot-progress-fill"
-            style={{ width: `${progressPct}%` }}
-          />
+            className="slot-progress-track"
+            role="progressbar"
+            aria-valuenow={dailyCount}
+            aria-valuemin={0}
+            aria-valuemax={4}
+          >
+            <div
+              className="slot-progress-fill"
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
+        </div>
+
+        <div className="slot-chips-row">
+          {SLOTS.map((slot) => {
+            const val = dailyBySlot.get(slot);
+            const isDone = val !== undefined;
+            return (
+              <div
+                key={slot}
+                className={`slot-chip ${isDone ? 'slot-chip-done' : ''}`}
+              >
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                  {isDone ? <CheckCircle2 size={14} /> : <Circle size={14} />}
+                  {slot}
+                </span>
+                <span>{isDone ? `${val} mg/dl` : 'Pending'}</span>
+              </div>
+            );
+          })}
         </div>
       </div>
 
@@ -88,6 +119,7 @@ export function ReportCards({ reports }) {
           report={reports.daily}
           emptyMessage="No readings logged for this date yet."
           delayClass="delay-1"
+          accentClass="report-card-daily"
         />
         <SummaryCard
           title="Month-to-Date"
@@ -95,6 +127,7 @@ export function ReportCards({ reports }) {
           report={reports.monthToDate}
           emptyMessage="No readings recorded so far this month."
           delayClass="delay-2"
+          accentClass="report-card-mtd"
         />
         <SummaryCard
           title="Previous Month"
@@ -102,6 +135,7 @@ export function ReportCards({ reports }) {
           report={reports.monthly}
           emptyMessage="No readings recorded during the previous month."
           delayClass="delay-3"
+          accentClass="report-card-monthly"
         />
       </div>
 

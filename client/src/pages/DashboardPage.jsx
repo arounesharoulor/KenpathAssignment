@@ -84,7 +84,7 @@ export function DashboardPage() {
     <>
       <Navbar />
       <main className="container" style={{ paddingBottom: '3rem' }}>
-        <div className="page-header">
+        <div className="dashboard-hero animate-in">
           <div>
             <h1 className="page-title">Glucose Dashboard</h1>
             <p className="page-subtitle">
