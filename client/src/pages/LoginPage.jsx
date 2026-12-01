@@ -58,7 +58,7 @@ export function LoginPage() {
 
         <div>
           <h2 className="auth-hero-title">
-            Stay on top of your daily blood glucose.
+            Track your daily readings in one place.
           </h2>
           <p className="auth-hero-sub">
             Log up to 4 meal-timed readings per day, spot trends early, and

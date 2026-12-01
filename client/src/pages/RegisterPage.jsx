@@ -64,7 +64,7 @@ export function RegisterPage() {
 
         <div>
           <h2 className="auth-hero-title">
-            Simple, private blood glucose tracking.
+            Keep a clear daily log of your sugar levels.
           </h2>
           <p className="auth-hero-sub">
             Create your personal account in seconds. Your readings are private
