@@ -1160,6 +1160,8 @@ tbody tr:last-child td {
     min-height: 58px;
   }
 }
+
+@media (max-width: 960px) {
   .auth-split {
     grid-template-columns: 1fr;
   }
@@ -1176,5 +1178,3 @@ tbody tr:last-child td {
     grid-template-columns: 1fr;
   }
 }
-
-@media (max-width: 960px) {
