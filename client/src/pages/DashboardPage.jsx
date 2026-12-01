@@ -83,7 +83,7 @@ export function DashboardPage() {
   return (
     <>
       <Navbar />
-      <main className="container" style={{ paddingBottom: '2.5rem' }}>
+      <main className="container" style={{ paddingBottom: '3rem' }}>
         <div className="page-header">
           <div>
             <h1 className="page-title">Glucose Dashboard</h1>
@@ -104,6 +104,25 @@ export function DashboardPage() {
               }}
             />
           </div>
+        </div>
+
+        <div className="legend-bar" aria-label="Glucose range legend">
+          <span className="legend-item">
+            <span className="legend-dot" style={{ background: 'var(--info)' }} />
+            &lt; 70 Low
+          </span>
+          <span className="legend-item">
+            <span className="legend-dot" style={{ background: 'var(--primary)' }} />
+            70–140 Normal
+          </span>
+          <span className="legend-item">
+            <span className="legend-dot" style={{ background: 'var(--warning)' }} />
+            141–180 Elevated
+          </span>
+          <span className="legend-item">
+            <span className="legend-dot" style={{ background: 'var(--danger)' }} />
+            &gt; 180 High
+          </span>
         </div>
 
         {banner.text && (

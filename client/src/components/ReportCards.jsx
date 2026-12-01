@@ -1,6 +1,7 @@
+import { Calendar, CalendarRange, Clock } from 'lucide-react';
 import { formatRangeLabel, getGlucoseBadgeClass } from '../utils/validation.js';
 
-function SummaryCard({ title, report, emptyMessage }) {
+function SummaryCard({ title, icon: Icon, report, emptyMessage }) {
   const rangeLabel = report
     ? formatRangeLabel(report.startDate, report.endDate)
     : '';
@@ -9,7 +10,10 @@ function SummaryCard({ title, report, emptyMessage }) {
     <div className="card">
       <div className="report-card-header">
         <div>
-          <h3 className="report-card-title">{title}</h3>
+          <h3 className="report-card-title">
+            {Icon && <Icon size={17} style={{ color: 'var(--primary)' }} />}
+            <span>{title}</span>
+          </h3>
           <p className="report-card-range">{rangeLabel}</p>
         </div>
         <span className="count-pill">
@@ -54,16 +58,19 @@ export function ReportCards({ reports }) {
       <div className="reports-grid">
         <SummaryCard
           title="Daily Report"
+          icon={Clock}
           report={reports.daily}
           emptyMessage="No readings logged for this date yet."
         />
         <SummaryCard
           title="Month-to-Date"
+          icon={CalendarRange}
           report={reports.monthToDate}
           emptyMessage="No readings recorded so far this month."
         />
         <SummaryCard
           title="Previous Month"
+          icon={Calendar}
           report={reports.monthly}
           emptyMessage="No readings recorded during the previous month."
         />
@@ -73,7 +80,8 @@ export function ReportCards({ reports }) {
         <div className="report-card-header" style={{ marginBottom: '0.5rem' }}>
           <div>
             <h3 className="report-card-title">
-              Daily Readings Breakdown ({formatRangeLabel(reports.daily.startDate, reports.daily.endDate)})
+              Daily Readings Breakdown (
+              {formatRangeLabel(reports.daily.startDate, reports.daily.endDate)})
             </h3>
             <p className="report-card-range">
               Up to 4 readings per day across meal slots

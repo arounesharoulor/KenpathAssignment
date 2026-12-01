@@ -1,4 +1,4 @@
-import { Droplet, LogOut } from 'lucide-react';
+import { Droplet, LogOut, User } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 
 export function Navbar() {
@@ -16,8 +16,9 @@ export function Navbar() {
 
         {user && (
           <div className="nav-user">
-            <span>
-              Hi, <strong>{user.name}</strong>
+            <span className="user-chip">
+              <User size={14} />
+              <span>{user.name}</span>
             </span>
             <button
               type="button"

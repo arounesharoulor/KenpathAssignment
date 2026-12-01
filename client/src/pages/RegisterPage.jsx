@@ -1,6 +1,17 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { AlertCircle, Droplet } from 'lucide-react';
+import {
+  Activity,
+  AlertCircle,
+  CalendarCheck,
+  Droplet,
+  Eye,
+  EyeOff,
+  Lock,
+  Mail,
+  TrendingUp,
+  User,
+} from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 
 export function RegisterPage() {
@@ -9,6 +20,7 @@ export function RegisterPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
@@ -41,79 +53,151 @@ export function RegisterPage() {
   }
 
   return (
-    <div className="auth-wrapper">
-      <div className="card auth-card">
-        <div className="auth-header">
-          <div className="brand">
-            <span className="brand-badge">
-              <Droplet size={18} />
-            </span>
-            <span>Sweety</span>
-          </div>
-          <h1 className="page-title">Create your account</h1>
-          <p className="page-subtitle">
-            Start tracking your blood glucose readings
+    <div className="auth-split">
+      <aside className="auth-hero">
+        <div className="brand" style={{ color: '#fff' }}>
+          <span className="brand-badge">
+            <Droplet size={18} />
+          </span>
+          <span>Sweety</span>
+        </div>
+
+        <div>
+          <h2 className="auth-hero-title">
+            Simple, private blood glucose tracking.
+          </h2>
+          <p className="auth-hero-sub">
+            Create your personal account in seconds. Your readings are private
+            to you and validated automatically.
           </p>
+
+          <div className="auth-feature-list">
+            <div className="auth-feature">
+              <span className="auth-feature-icon">
+                <CalendarCheck size={18} />
+              </span>
+              <div>
+                <h3>Smart Daily Validation</h3>
+                <p>Prevents duplicate slots, future dates, and invalid values.</p>
+              </div>
+            </div>
+            <div className="auth-feature">
+              <span className="auth-feature-icon">
+                <Activity size={18} />
+              </span>
+              <div>
+                <h3>Instant Summary Stats</h3>
+                <p>Track Daily, Month-to-Date, and Previous Month averages.</p>
+              </div>
+            </div>
+            <div className="auth-feature">
+              <span className="auth-feature-icon">
+                <TrendingUp size={18} />
+              </span>
+              <div>
+                <h3>Visual Progress</h3>
+                <p>Color-coded readings and interactive monthly trend charts.</p>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {error && (
-          <div className="alert alert-error" role="alert">
-            <AlertCircle size={16} />
-            <span>{error}</span>
-          </div>
-        )}
+        <p style={{ fontSize: '0.82rem', color: '#99f6e4' }}>
+          Sweety Blood Glucose Tracker
+        </p>
+      </aside>
 
-        <form onSubmit={handleSubmit} noValidate>
-          <div className="form-group">
-            <label htmlFor="register-name">Full Name</label>
-            <input
-              id="register-name"
-              type="text"
-              className="form-control"
-              placeholder="Arounesh"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-            />
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="register-email">Email</label>
-            <input
-              id="register-email"
-              type="email"
-              className="form-control"
-              placeholder="you@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
+      <main className="auth-pane">
+        <div className="card auth-card">
+          <div className="auth-header">
+            <div className="brand" style={{ marginBottom: '1rem' }}>
+              <span className="brand-badge">
+                <Droplet size={18} />
+              </span>
+              <span>Sweety</span>
+            </div>
+            <h1 className="page-title">Create your account</h1>
+            <p className="page-subtitle">
+              Start tracking your blood glucose readings today
+            </p>
           </div>
 
-          <div className="form-group">
-            <label htmlFor="register-password">Password</label>
-            <input
-              id="register-password"
-              type="password"
-              className="form-control"
-              placeholder="At least 6 characters"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
+          {error && (
+            <div className="alert alert-error" role="alert">
+              <AlertCircle size={16} />
+              <span>{error}</span>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} noValidate>
+            <div className="form-group">
+              <label htmlFor="register-name">Full Name</label>
+              <div className="input-wrap">
+                <User size={16} className="input-icon" />
+                <input
+                  id="register-name"
+                  type="text"
+                  className="form-control input-with-icon"
+                  placeholder="Arounesh"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                />
+              </div>
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="register-email">Email</label>
+              <div className="input-wrap">
+                <Mail size={16} className="input-icon" />
+                <input
+                  id="register-email"
+                  type="email"
+                  className="form-control input-with-icon"
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="register-password">Password</label>
+              <div className="input-wrap">
+                <Lock size={16} className="input-icon" />
+                <input
+                  id="register-password"
+                  type={showPassword ? 'text' : 'password'}
+                  className="form-control input-with-icon input-with-toggle"
+                  placeholder="At least 6 characters"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+                <button
+                  type="button"
+                  className="password-toggle"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  onClick={() => setShowPassword((prev) => !prev)}
+                >
+                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              className="btn btn-primary"
+              style={{ width: '100%', marginTop: '0.25rem' }}
+              disabled={submitting}
+            >
+              {submitting ? 'Creating account...' : 'Sign up'}
+            </button>
+          </form>
+
+          <div className="auth-footer">
+            Already have an account? <Link to="/login">Log in</Link>
           </div>
-
-          <button
-            type="submit"
-            className="btn btn-primary"
-            style={{ width: '100%' }}
-            disabled={submitting}
-          >
-            {submitting ? 'Creating account...' : 'Sign up'}
-          </button>
-        </form>
-
-        <div className="auth-footer">
-          Already have an account? <Link to="/login">Log in</Link>
         </div>
-      </div>
+      </main>
     </div>
   );
 }
