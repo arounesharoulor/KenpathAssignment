@@ -11,12 +11,24 @@ export function createApp() {
 
   const allowedOrigins = env.clientUrl
     .split(',')
-    .map((o) => o.trim().replace(/\/+$/, ''))
+    .map((o) => {
+      try {
+        return new URL(o.trim()).origin;
+      } catch {
+        return o.trim().replace(/\/+$/, '');
+      }
+    })
     .filter(Boolean);
 
   app.use(
     cors({
-      origin: allowedOrigins.length === 1 ? allowedOrigins[0] : allowedOrigins,
+      origin(origin, callback) {
+        if (!origin) return callback(null, true);
+        if (allowedOrigins.includes(origin) || origin.endsWith('.vercel.app')) {
+          return callback(null, true);
+        }
+        return callback(new Error('Not allowed by CORS'));
+      },
       credentials: true,
     })
   );
